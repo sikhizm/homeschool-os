@@ -154,7 +154,7 @@ export default function PdfJsReader({src,title}:{src:string;title:string}) {
   };
 
   return <section ref={reader} className={`pdfjs-reader${!fit?' is-zoomed':''}`} aria-label="PDF reader">
-    <Script src={`${CDN}/pdf.min.js`} strategy="afterInteractive" onLoad={()=>{setReady(true);void load();}} onError={()=>setError('The PDF reader library could not be loaded. Check your connection and retry.')}/>
+    <Script src={`${CDN}/pdf.min.js`} strategy="afterInteractive" onReady={()=>{setReady(true);void load();}} onError={()=>setError('The PDF reader library could not be loaded. Check your connection and retry.')}/>
     <header className="pdfjs-toolbar">
       <div className="pdfjs-toolbar-title"><strong>{title}</strong><span>{count?`Page ${page} of ${count}`:status||'PDF reader'}</span></div>
       <div className="pdfjs-controls">

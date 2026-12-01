@@ -1,3 +1,4 @@
+import { nurseryLibraryHref } from './nursery';
 import { familyLibraryGradeCoverage, familyLibraryTextbooks } from '../ncert/textbooks';
 
 // These catalogue states explicitly confirm the book identity. Contents, edition
@@ -25,7 +26,7 @@ export const classesWithoutTextbooks = catalogueCoverage
 
 export const libraryGradeOptions: { label: string; href: string }[] = [
   { label: 'Early Years', href: '/library/enrichment?topic=early-years' },
-  { label: 'Nursery', href: '/library/enrichment?stage=nursery' },
+  { label: 'Nursery', href: nurseryLibraryHref },
   { label: 'UKG', href: '/library/enrichment?stage=ukg' },
   ...textbookGradeOptions.map(({ grade }) => ({ label: `Class ${grade}`, href: `/ncert-books?grade=${grade}` })),
 ];

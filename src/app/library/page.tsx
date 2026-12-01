@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { auth } from '@/lib/auth/server';
+import { nurseryLibraryHref } from '@/lib/library/nursery';
 import SectionArtwork from '@/components/section-artwork';
 import { ContinueReading } from './continue-reading';
 import LibraryQuickBrowse from './quick-browse';
@@ -10,6 +11,13 @@ import collections from './collections.module.css';
 export const dynamic = 'force-dynamic';
 
 const SECTIONS = [
+  {
+    title: 'Nursery library',
+    description: 'Printable tracing sheets, colourful picture stories and action rhymes to read together.',
+    href: nurseryLibraryHref,
+    glyph: '✎',
+    tint: 'var(--math)',
+  },
   {
     title: 'Olympiad Resources',
     description: 'Official sample papers and practice collections for Classes 1–10, organised by subject and exam provider.',
@@ -40,7 +48,7 @@ const SECTIONS = [
   },
   {
     title: 'Supplementary resources and enrichment',
-    description: 'Original activities for Preschool / Nursery, UKG and Class 4, plus parent references with link status.',
+    description: 'Supplementary Punjabi textbooks from Punjab Educare for Classes 1–9.',
     href: '/library/enrichment',
     glyph: '✧',
     tint: 'var(--science)',
