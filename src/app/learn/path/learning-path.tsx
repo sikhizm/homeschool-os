@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import NurseryCollection from '@/components/nursery-collection';
+import {isNurseryStage} from '@/lib/library/nursery';
 import ChapterPlanMenu from '@/components/chapter-plan-menu';
 import {useState} from 'react';
 import {chapterDisplayStatuses, type ChapterDisplayStatus} from '@/lib/ncert/chapter-status';
@@ -33,7 +35,7 @@ export function LearningPath({initialLearnerId, learners}: {initialLearnerId?: s
       {subjects.map(item => <button key={item} type="button" className="btn-secondary"
         aria-pressed={activeSubject === item} onClick={() => setSubject(item)}>{item}</button>)}
     </div>}
-    {learner && activeSubject ? <ul className="chapter-path-list" aria-label={activeSubject}>
+    {learner && isNurseryStage(learner.grade) ? <NurseryCollection /> : learner && activeSubject ? <ul className="chapter-path-list" aria-label={activeSubject}>
       {learner.chapters.filter(chapter => chapter.subject === activeSubject).map(chapter => {
         const href = `/ncert-books/chapter/${encodeURIComponent(chapter.id)}?learner=${encodeURIComponent(learner.id)}`;
         return <li key={chapter.id} className="chapter-path-row">
