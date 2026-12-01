@@ -31,16 +31,20 @@ test('subject shortcuts select an existing book subject and grade', async()=>{
  }
 });
 
-test('early years shortcuts select matching enrichment and learning types have distinct destinations',async()=>{
+test('Nursery shortcut opens its printable resource collection',()=>{
+ assert.equal(libraryGradeOptions.find(option=>option.label==='Nursery')?.href,'/library/nursery');
+});
+
+test('early years enrichment shortcuts and learning types have distinct destinations',async()=>{
  const {libraryLearningOptions}=await import('../src/lib/library/grade-options');
  const {resolveEnrichmentFilters,filterEnrichment}=await import('../src/lib/curriculum/enrichment');
- for(const label of ['Early Years','Nursery','UKG']){
+ for(const label of ['Early Years','UKG']){
   const url=new URL(libraryGradeOptions.find(option=>option.label===label)!.href,'https://app.test');
   assert.equal(url.pathname,'/library/enrichment');
   const filters=resolveEnrichmentFilters(Object.fromEntries(url.searchParams));
   const {activities}=filterEnrichment(filters.stage,filters.topic);
   assert.ok(activities.length);
-  if(label==='Nursery'||label==='UKG')assert.ok(activities.every(activity=>activity.stage===label.toLowerCase()));
+  if(label==='UKG')assert.ok(activities.every(activity=>activity.stage===label.toLowerCase()));
   else assert.ok(activities.every(activity=>activity.topic==='early-years'));
  }
  assert.equal(new Set(libraryLearningOptions.map(option=>option.href)).size,4);
